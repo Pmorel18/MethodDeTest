@@ -1,0 +1,90 @@
+# Partie A-2 — Tests unitaires avec Pytest
+
+## Question 1  
+**Que se passe-t-il si vous supprimez une assertion ou si vous changez un résultat attendu ?**
+
+-> Une **erreur se produit**, car le test échoue lorsque le résultat réel ne correspond plus à l’attente définie dans l’assertion.
+
+---
+
+## Question 2  
+**Que fait PyTest lorsqu'une exception est levée ?**
+
+-> Pytest **n’exécute pas les tests suivants** liés à cette erreur tant qu’elle n’est pas corrigée.
+
+---
+
+# Partie A-3 — Tester les exceptions et cas limites
+
+---
+
+## Question 3  
+**Pourquoi utilise-t-on with pytest.raise() ici ?**
+
+-> On utilise la fonction :
+
+```python
+pytest.raises
+```
+
+Afin de vérifier si une **exception est levée**
+
+---
+
+# Partie A-4 — Mesurer la couverture de code
+
+---
+
+## Question 4
+**Quelle est la couverture total du module ?**
+
+-> La couverture totale du module est de **97%**, une fonction moyenne n'est pas couverte totalement.
+-> La **moyenne** n'est pas encore totalement testée.
+
+---
+
+# Partie A-5 — Test paramétrés
+
+---
+
+## Question 5
+**Quels sont les avantages de ce type de test ?**
+
+-> Les tests unitaires présentent plusieurs avantages :
+
+- **Détection rapide des erreurs** : ils permettent d’identifier précisément la partie du code défaillante.  
+- **Facilitent la maintenance** : lors d’une modification du code, les tests existants garantissent que les fonctionnalités précédentes continuent de fonctionner.  
+- **Améliorent la qualité du code** : ils encouragent une structure modulaire, claire et bien isolée.  
+- **Gain de temps à long terme** : en automatisant les vérifications, ils réduisent les erreurs humaines et accélèrent les cycles de développement.  
+- **Favorisent la confiance dans le code** : on peut déployer ou refactoriser sans crainte de casser une partie déjà testée.
+
+---
+
+## Question 6
+**Quels sont les avantages d'utiliser les fixtures ?**
+
+-> Les **fixtures** dans Pytest permettent de simplifier et fiabiliser les tests en préparant automatiquement les éléments nécessaires avant chaque test.
+
+Leurs avantages principaux :
+
+- **Réutilisation du code** : une même fixture peut être utilisée dans plusieurs tests.  
+- **Préparation propre de l’environnement** : elles mettent en place les conditions initiales (ex. : connexion à une base, création d’un objet).  
+- **Isolation des tests** : chaque test s’exécute dans un contexte indépendant, évitant les interférences.  
+- **Automatisation de la configuration et du nettoyage** : via les mots-clés `setup` et `teardown`.  
+- **Meilleure lisibilité et fiabilité** : les tests se concentrent sur la logique, pas sur la préparation.
+
+Exemple :
+```python
+import pytest
+
+@pytest.fixture
+def donnees_utilisateur():
+    return {"nom": "Paul", "age": 20}
+
+def test_age(donnees_utilisateur):
+    assert donnees_utilisateur["age"] == 20
+```
+
+
+
+# Partie B
