@@ -1,24 +1,25 @@
-# Partie A-2 — Tests unitaires avec Pytest
+# TP N°1 — Tests unitaires avec Pytest : concepts et mise en œuvre
+## Partie A-2 — Tests unitaires avec Pytest
 
-## Question 1  
+### Question 1  
 **Que se passe-t-il si vous supprimez une assertion ou si vous changez un résultat attendu ?**
 
 -> Une **erreur se produit**, car le test échoue lorsque le résultat réel ne correspond plus à l’attente définie dans l’assertion.
 
 ---
 
-## Question 2  
+### Question 2  
 **Que fait PyTest lorsqu'une exception est levée ?**
 
 -> Pytest **n’exécute pas les tests suivants** liés à cette erreur tant qu’elle n’est pas corrigée.
 
 ---
 
-# Partie A-3 — Tester les exceptions et cas limites
+## Partie A-3 — Tester les exceptions et cas limites
 
 ---
 
-## Question 3  
+### Question 3  
 **Pourquoi utilise-t-on with pytest.raise() ici ?**
 
 -> On utilise la fonction :
@@ -31,11 +32,11 @@ Afin de vérifier si une **exception est levée**
 
 ---
 
-# Partie A-4 — Mesurer la couverture de code
+## Partie A-4 — Mesurer la couverture de code
 
 ---
 
-## Question 4
+### Question 4
 **Quelle est la couverture total du module ?**
 
 -> La couverture totale du module est de **97%**, une fonction moyenne n'est pas couverte totalement.
@@ -43,11 +44,11 @@ Afin de vérifier si une **exception est levée**
 
 ---
 
-# Partie A-5 — Test paramétrés
+## Partie A-5 — Test paramétrés
 
 ---
 
-## Question 5
+### Question 5
 **Quels sont les avantages de ce type de test ?**
 
 -> Les tests unitaires présentent plusieurs avantages :
@@ -60,7 +61,7 @@ Afin de vérifier si une **exception est levée**
 
 ---
 
-## Question 6
+### Question 6
 **Quels sont les avantages d'utiliser les fixtures ?**
 
 -> Les **fixtures** dans Pytest permettent de simplifier et fiabiliser les tests en préparant automatiquement les éléments nécessaires avant chaque test.
@@ -84,7 +85,70 @@ def donnees_utilisateur():
 def test_age(donnees_utilisateur):
     assert donnees_utilisateur["age"] == 20
 ```
+## Partie B
 
 
 
-# Partie B
+
+
+
+
+
+
+
+# TP N°2 — Tests d'API REST : conception, automatisation et validation
+## Partie A - Découverte et exploration d'une API REST
+
+
+### Test des différents endpoints de l'API : 
+| Méthode | Endpoint                         | Statut HTTP | Corps de la réponse                    | Temps de réponse |
+|---------|----------------------------------|-------------|----------------------------------------|------------------|
+| GET     | /api/users?page=2                | 200         | Liste des utilisateurs                 | 67 ms            |
+| GET     | /api/users/8                     | 200         | Détails de l'utilisateur avec ID 8     | 121ms            |
+| POST    | /api/users                       | 201         | Création d'un nouvel utilisateur       | 65 ms            |
+| PUT     | /api/users/1                     | 200         | Mise à jour de l'utilisateur avec ID 1 | 75 ms            |
+| DELETE  | /api/users/1                     | 204         | Suppression de l'utilisateur avec ID 1 | 68 ms            |
+| GET     | /api/users/99999                 | 404         | Recherche erronee                      | 80 ms            |
+
+
+
+### Question 1
+**Quelle est la différence entre un code 404 et 400 ?**
+-> Le code **400 Bad Request** indique que la requête envoyée par le client est invalide, tandis que le code **404 Not Found** signifie que la ressource demandée n'a pas été trouvée sur le serveur.
+
+### Question 2
+**Quelles est la structure typique d'un JSON de réponse API REST**
+-> La structure typique d'un JSON de réponse API REST est tel que :
+- **Status** : Indique le statut de la réponse (succès, erreur, etc. ex. 200, 400, 404...).
+- **Data** : Contient les données demandées ou les résultats de l'opération.
+- **Message** : Fournit des informations supplémentaires sur la réponse.
+- **Metadata** : Peut inclure des informations supplémentaires telles que la pagination, le nombre total d'éléments, etc.
+
+
+## Partie B
+### Question 3
+**Quelles différences entre test unitaires et test API ?**
+-> Les tests unitaires se concentrent sur la vérification du bon fonctionnement des plus petites unités de code (fonctions, méthodes) de manière isolée, tandis que les tests API valident le comportement et les réponses d'une API dans son ensemble, en s'assurant que les différentes parties de l'application communiquent correctement entre elles.
+
+### Question 4
+**Quels sont les avantages de l'automatisation avec Newman ?**
+-> Plusieurs avantage pour l'utilisation de Newman :
+- **Gain de temps** : Permet de faire rapidement des test répétitifs
+- **Rapports de test** : Fourni des rapports sur les résultats des tests.
+- **Facilité de réutilisation** : Une collection peut être facilement réutilisée
+![alt text](image.png)
+
+
+## Partie C -- Automatiser les tests en Python avec PyTest + requests
+### Question 5
+**Quels avantages présente PyTest par rapport à Postman pour l'automatisation ?**
+-> Plusieurs avantages pour l'utilisation de PyTest :
+- **Flexibilité** : Permet de créer des tests plus complexes et personnalisés.
+- **Intégration continue** : S'intègre facilement dans les pipelines CI/CD.
+- **Contrôle total** : Offre un contrôle plus fin sur l'exécution des tests et la gestion des dépendances.
+- **Extensibilité** : Possibilité d'ajouter des plugins et des extensions pour améliorer les fonctionnalités.
+
+
+
+# TP N°3 — Tests d'interface web (E2E) avec Playwyright
+## Partie A - Prise en main de Playwright
