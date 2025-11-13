@@ -152,3 +152,73 @@ def test_age(donnees_utilisateur):
 
 # TP N°3 — Tests d'interface web (E2E) avec Playwyright
 ## Partie A - Prise en main de Playwright
+### Question 1
+**Créez un fichier test_demo.py et ajoutez :**
+```python
+from playwright.sync_api import sync_playwright 
+def test_open_demo(): 
+    with sync_playwright() as p: 
+        browser = p.chromium.launch(headless=False) 
+        page = browser.new_page() 
+        page.goto('https://demo.playwright.dev/todomvc') 
+        assert 'TodoMVC' in page.title() 
+        browser.close()
+```
+
+### Question 2
+**Exécutez le test avec la commande pytest test_demo.py**
+
+### Question 3
+**Vérifiez que le navigateur s'ouvre et le test passe**
+Le navigateur s'ouvre et ser ferme directement et le test passe avec succès :
+![alt text](q3.png)
+
+
+### Q1 : Quelle est la différence entre les modes 'headless=True' et 'headless=False' ?
+-> Le mode `headless=True` exécute le navigateur en arrière-plan sans interface graphique, alors que le mode `headless=False` affiche l'interface graphique du navigateur, pour voir les actions effectuées pendant le test.
+
+### Q2 : Que se passe-t-il si l'on oublie de fermer le navigateur ?
+-> Si l'on oublie de fermer le navigateur, ilreste ouvert en arrière-plan
+
+
+
+## Partie B - Automatiser un scénario utilisateur 
+**Créez un fichier test_todo.py qui :**
+- Ajoute deux tâches (Acheter du café, Réviser les cours)
+- Vérifie que les deux tâches sont bien ajoutées
+- Supprime une tâche
+- Vérifie que la tâche n’apparait plus
+
+
+
+
+
+# TP N°4 — Tests de performance & Sécurité (K6 + OWASP ZAP)
+
+## Partie A - Tests de performance avec K6
+### Question 2
+**Analysez le résultat du script et expliquez ce que fait le code**
+-> Le script K6 effectue un test de charge sur une API REST en simulant 10 utilisateurs virtuels (VUs) pendant une durée de 30 secondes. Chaque utilisateur envoie des requêtes GET à l'endpoint spécifié toutes les secondes. Le script mesure le temps de réponse des requêtes et vérifie que le code de statut HTTP est 200 (OK). À la fin du test, il génère un rapport de performance montrant les statistiques telles que le nombre total de requêtes, le taux d'erreur, et les temps de réponse moyens.
+![alt text](k6result.png)
+
+### Question 3
+**Script Ramping**
+
+### Q1 : Le P95 reste-t-il < 500ms ?
+-> Oui, le P95 reste inférieur à 500ms
+
+### Q2 : Pour les deux exemples, faites varier les valeurs de vus, duration, target ou thresholds. Quelles différences remarquez-vous ?
+-> En faisant varier les valeurs de VUs (utilisateurs virtuels), de durée, de cible ou de seuils, on peut observer plusieurs différences dans les résultats des tests de performance :
+- **Temps de réponse** : Augmenter le nombre de VUs entraîne une augmentation des temps de réponse moyens et P95, car le serveur doit gérer plus de requêtes simultanées.
+- **Taux d'erreur** : Avec un nombre élevé de VUs
+![alt text](k6VUs.png)
+
+### Q3 : Y a-t-il des erreurs HTTP ?
+-> Il n'y a pas d'erreurs HTTP dans les tests effectués.
+
+### Q4 : L'API encaisse-t-elle bien 20 utilisateurs simultanés ?
+-> Oui, l'API encaisse bien 20 utilisateurs simultanés sans générer d'erreurs HTTP et en maintenant des temps de réponse acceptables. Elle encaisse également pour 200 VUs.
+
+
+
+## Partie B - Tests de sécurité avec OWASP ZAP
