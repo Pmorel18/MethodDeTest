@@ -46,7 +46,7 @@
 - Absence de jetons anti-CSRF sur certaines pages  
 
 
-### 🗂️ Tableau de criticité et priorisation
+### Tableau de criticité et priorisation
 
 | Vulnérabilité | Niveau de risque | Impact potentiel | Charge de correction estimée | Priorité |
 |----------------|------------------|------------------|------------------------------|-----------|
@@ -89,7 +89,7 @@
 
 ---
 
-### 🗂️ Tableau de criticité et priorisation
+### Tableau de criticité et priorisation
 
 | Vulnérabilité                                | Niveau de risque | Impact potentiel                                | Charge de correction estimée | Priorité   |
 |----------------------------------------------|------------------|-------------------------------------------------|------------------------------|------------|
